@@ -23,6 +23,7 @@
  */
 
 namespace mod_mooduell\task;
+
 use mod_mooduell\mooduell;
 
 /**

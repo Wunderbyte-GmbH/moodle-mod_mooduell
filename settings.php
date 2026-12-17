@@ -25,6 +25,7 @@
 
 use core\notification;
 use mod_mooduell\utils\wb_payment;
+
 defined('MOODLE_INTERNAL') || die();
 
 global $ADMIN, $CFG;
