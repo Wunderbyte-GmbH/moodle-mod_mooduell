@@ -25,11 +25,12 @@
 
 namespace mod_mooduell\external;
 
-use external_api;
-
-defined('MOODLE_INTERNAL') || die();
-
-require_once($CFG->libdir . '/externallib.php');
+use core_external\external_api;
+use core_external\external_description;
+use core_external\external_function_parameters;
+use core_external\external_multiple_structure;
+use core_external\external_single_structure;
+use core_external\external_value;
 
 /**
  * External function implementation.
@@ -38,12 +39,12 @@ class get_quiz_users extends external_api {
     /**
      * Describes the parameters for the external function.
      *
-     * @return \external_function_parameters
+     * @return external_function_parameters
      */
     public static function execute_parameters() {
-        return new \external_function_parameters([
-                'courseid' => new \external_value(PARAM_INT, 'course id'),
-                'quizid' => new \external_value(PARAM_INT, 'quizid id'),
+        return new external_function_parameters([
+                'courseid' => new external_value(PARAM_INT, 'course id'),
+                'quizid' => new external_value(PARAM_INT, 'quizid id'),
         ]);
     }
     /**
@@ -80,20 +81,20 @@ class get_quiz_users extends external_api {
     /**
      * Describes the return structure for the external function.
      *
-     * @return \external_description
+     * @return external_description
      */
     public static function execute_returns() {
-        return new \external_multiple_structure(new \external_single_structure([
-            'id' => new \external_value(PARAM_INT, 'userid'),
-            'firstname' => new \external_value(PARAM_RAW, 'firstname'),
-            'lastname' => new \external_value(PARAM_RAW, 'lastname'),
-            'username' => new \external_value(PARAM_RAW, 'username'),
-            'alternatename' => new \external_value(
+        return new external_multiple_structure(new external_single_structure([
+            'id' => new external_value(PARAM_INT, 'userid'),
+            'firstname' => new external_value(PARAM_RAW, 'firstname'),
+            'lastname' => new external_value(PARAM_RAW, 'lastname'),
+            'username' => new external_value(PARAM_RAW, 'username'),
+            'alternatename' => new external_value(
                 PARAM_RAW,
                 'nickname, stored as custom profile filed mooduell_alias'
             ),
-            'lang' => new \external_value(PARAM_RAW, 'language'),
-            'profileimageurl' => new \external_value(PARAM_RAW, 'profileimageurl'),
+            'lang' => new external_value(PARAM_RAW, 'language'),
+            'profileimageurl' => new external_value(PARAM_RAW, 'profileimageurl'),
         ]));
     }
 }

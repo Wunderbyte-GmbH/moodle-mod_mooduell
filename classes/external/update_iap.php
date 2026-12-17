@@ -25,11 +25,11 @@
 
 namespace mod_mooduell\external;
 
-use external_api;
-
-defined('MOODLE_INTERNAL') || die();
-
-require_once($CFG->libdir . '/externallib.php');
+use core_external\external_api;
+use core_external\external_description;
+use core_external\external_function_parameters;
+use core_external\external_single_structure;
+use core_external\external_value;
 
 /**
  * External function implementation.
@@ -38,20 +38,20 @@ class update_iap extends external_api {
     /**
      * Describes the parameters for the external function.
      *
-     * @return \external_function_parameters
+     * @return external_function_parameters
      */
     public static function execute_parameters() {
-        return new \external_function_parameters([
-            'productid' => new \external_value(PARAM_RAW, 'productid'),
-            'purchasetoken' => new \external_value(PARAM_RAW, 'purchasetoken'),
-            'receipt' => new \external_value(PARAM_RAW, 'signature'),
-            'signature' => new \external_value(PARAM_RAW, 'signature'),
-            'orderid' => new \external_value(PARAM_RAW, 'orderid'),
-            'free' => new \external_value(PARAM_INT, 'free'),
-            'mooduellid' => new \external_value(PARAM_INT, 'mooduellid'),
-            'courseid' => new \external_value(PARAM_INT, 'platformid'),
-            'store' => new \external_value(PARAM_TEXT, 'store'),
-            'ispublic' => new \external_value(PARAM_INT, 'ispublic'),
+        return new external_function_parameters([
+            'productid' => new external_value(PARAM_RAW, 'productid'),
+            'purchasetoken' => new external_value(PARAM_RAW, 'purchasetoken'),
+            'receipt' => new external_value(PARAM_RAW, 'signature'),
+            'signature' => new external_value(PARAM_RAW, 'signature'),
+            'orderid' => new external_value(PARAM_RAW, 'orderid'),
+            'free' => new external_value(PARAM_INT, 'free'),
+            'mooduellid' => new external_value(PARAM_INT, 'mooduellid'),
+            'courseid' => new external_value(PARAM_INT, 'platformid'),
+            'store' => new external_value(PARAM_TEXT, 'store'),
+            'ispublic' => new external_value(PARAM_INT, 'ispublic'),
         ]);
     }
     /**
@@ -108,13 +108,13 @@ class update_iap extends external_api {
     /**
      * Describes the return structure for the external function.
      *
-     * @return \external_description
+     * @return external_description
      */
     public static function execute_returns() {
-        return new \external_single_structure([
-            'status' => new \external_value(PARAM_TEXT, 'status'),
-            'itemid' => new \external_value(PARAM_INT, 'itemid'),
-            'type' => new \external_value(PARAM_TEXT, 'type'),
+        return new external_single_structure([
+            'status' => new external_value(PARAM_TEXT, 'status'),
+            'itemid' => new external_value(PARAM_INT, 'itemid'),
+            'type' => new external_value(PARAM_TEXT, 'type'),
         ]);
     }
 }

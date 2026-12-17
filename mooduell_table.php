@@ -40,7 +40,7 @@ $PAGE->set_url('/mooduell_table.php');
 $download = optional_param('download', '', PARAM_ALPHA);
 $action = optional_param('action', '', PARAM_ALPHA);
 $quizid = optional_param('quizid', '', PARAM_INT);
-$view = optional_param('view', '', PARAM_ALPHA); // Values: 'teacher' or 'student'.
+$view = optional_param('view', '', PARAM_ALPHA); // The teacher or the student view.
 
 $mooduellinstance = new mooduell($quizid);
 

@@ -25,11 +25,10 @@
 
 namespace mod_mooduell\external;
 
-use external_api;
-
-defined('MOODLE_INTERNAL') || die();
-
-require_once($CFG->libdir . '/externallib.php');
+use core_external\external_api;
+use core_external\external_description;
+use core_external\external_function_parameters;
+use core_external\external_value;
 
 /**
  * External function implementation.
@@ -38,13 +37,13 @@ class start_attempt extends external_api {
     /**
      * Describes the parameters for the external function.
      *
-     * @return \external_function_parameters
+     * @return external_function_parameters
      */
     public static function execute_parameters() {
-        return new \external_function_parameters([
-            'courseid' => new \external_value(PARAM_INT, 'course id'),
-            'quizid' => new \external_value(PARAM_INT, 'quizid id'),
-            'playerbid' => new \external_value(PARAM_INT, 'player B id'),
+        return new external_function_parameters([
+            'courseid' => new external_value(PARAM_INT, 'course id'),
+            'quizid' => new external_value(PARAM_INT, 'quizid id'),
+            'playerbid' => new external_value(PARAM_INT, 'player B id'),
         ]);
     }
     /**
@@ -87,7 +86,7 @@ class start_attempt extends external_api {
     /**
      * Describes the return structure for the external function.
      *
-     * @return \external_description
+     * @return external_description
      */
     public static function execute_returns() {
         return get_game_data::execute_returns();

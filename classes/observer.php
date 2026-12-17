@@ -23,7 +23,6 @@
  * @license     https://www.gnu.org/copyleft/gpl.html GNU GPL v3 or later
  */
 
-
 use mod_mooduell\game_finished;
 use mod_mooduell\manage_tokens;
 use mod_mooduell\event\game_draw;
