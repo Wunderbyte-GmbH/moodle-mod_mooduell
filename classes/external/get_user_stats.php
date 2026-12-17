@@ -25,11 +25,11 @@
 
 namespace mod_mooduell\external;
 
-use external_api;
-
-defined('MOODLE_INTERNAL') || die();
-
-require_once($CFG->libdir . '/externallib.php');
+use core_external\external_api;
+use core_external\external_description;
+use core_external\external_function_parameters;
+use core_external\external_single_structure;
+use core_external\external_value;
 
 /**
  * External function implementation.
@@ -38,11 +38,11 @@ class get_user_stats extends external_api {
     /**
      * Describes the parameters for the external function.
      *
-     * @return \external_function_parameters
+     * @return external_function_parameters
      */
     public static function execute_parameters() {
-        return new \external_function_parameters([
-                'userid' => new \external_value(PARAM_INT, 'user id'),
+        return new external_function_parameters([
+                'userid' => new external_value(PARAM_INT, 'user id'),
         ]);
     }
     /**
@@ -63,15 +63,15 @@ class get_user_stats extends external_api {
     /**
      * Describes the return structure for the external function.
      *
-     * @return \external_description
+     * @return external_description
      */
     public static function execute_returns() {
-        return new \external_single_structure([
-                        'playedgames' => new \external_value(PARAM_INT, 'playedgames'),
-                        'wongames' => new \external_value(PARAM_INT, 'wongames'),
-                        'lostgames' => new \external_value(PARAM_INT, 'lostgames'),
-                        'correctlyanswered' => new \external_value(PARAM_INT, 'correctlyanswered'),
-                        'playedquestions' => new \external_value(PARAM_INT, 'playedquestions'),
+        return new external_single_structure([
+                        'playedgames' => new external_value(PARAM_INT, 'playedgames'),
+                        'wongames' => new external_value(PARAM_INT, 'wongames'),
+                        'lostgames' => new external_value(PARAM_INT, 'lostgames'),
+                        'correctlyanswered' => new external_value(PARAM_INT, 'correctlyanswered'),
+                        'playedquestions' => new external_value(PARAM_INT, 'playedquestions'),
                 ]);
     }
 }

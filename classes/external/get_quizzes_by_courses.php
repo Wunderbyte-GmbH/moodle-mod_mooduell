@@ -25,11 +25,13 @@
 
 namespace mod_mooduell\external;
 
-use external_api;
-
-defined('MOODLE_INTERNAL') || die();
-
-require_once($CFG->libdir . '/externallib.php');
+use core_external\external_api;
+use core_external\external_description;
+use core_external\external_function_parameters;
+use core_external\external_multiple_structure;
+use core_external\external_single_structure;
+use core_external\external_value;
+use core_external\util;
 
 /**
  * External function implementation.
@@ -38,17 +40,17 @@ class get_quizzes_by_courses extends external_api {
     /**
      * Describes the parameters for the external function.
      *
-     * @return \external_function_parameters
+     * @return external_function_parameters
      */
     public static function execute_parameters() {
-        return new \external_function_parameters([
-                        'courseids' => new \external_multiple_structure(
-                            new \external_value(PARAM_INT, 'course id'),
+        return new external_function_parameters([
+                        'courseids' => new external_multiple_structure(
+                            new external_value(PARAM_INT, 'course id'),
                             'Array of course ids',
                             VALUE_DEFAULT,
                             []
                         ),
-                        'timemodified' => new \external_value(
+                        'timemodified' => new external_value(
                             PARAM_INT,
                             'timemodified to reduce number of returned items',
                             VALUE_DEFAULT,
@@ -80,7 +82,7 @@ class get_quizzes_by_courses extends external_api {
         }
 
         if (!empty($params['courseids'])) {
-            [$courses, $warnings] = \external_util::validate_courses($params['courseids'], $mycourses, false, true);
+            [$courses, $warnings] = util::validate_courses($params['courseids'], $mycourses, false, true);
 
             $quizzes = get_all_instances_in_courses('mooduell', $courses);
 
@@ -111,7 +113,7 @@ class get_quizzes_by_courses extends external_api {
                 $quizdetails['courseid'] = $quiz->course;
                 $quizdetails['coursename'] = $course->fullname;
                 $quizdetails['coursemodule'] = $quiz->coursemodule;
-                $quizdetails['quizname'] = external_format_string($quiz->name, $context->id);
+                $quizdetails['quizname'] = util::format_string($quiz->name, $context->id);
 
                 if (has_capability('mod/quiz:view', $context)) {
                     if (has_capability('moodle/course:manageactivities', $context)) {
@@ -133,23 +135,23 @@ class get_quizzes_by_courses extends external_api {
     /**
      * Describes the return structure for the external function.
      *
-     * @return \external_description
+     * @return external_description
      */
     public static function execute_returns() {
-        return new \external_single_structure([
-            'quizzes' => new \external_multiple_structure(new \external_single_structure([
-                'quizid' => new \external_value(PARAM_INT, 'id of coursemodule'),
-                'quizname' => new \external_value(PARAM_RAW, 'name of quiz'),
-                'courseid' => new \external_value(PARAM_INT, 'courseid'),
-                'coursename' => new \external_value(PARAM_RAW, 'coursename'),
-                'usefullnames' => new \external_value(PARAM_INT, 'usefullnames'),
-                'showcorrectanswer' => new \external_value(PARAM_INT, 'showcorrectanswer'),
-                'showcontinuebutton' => new \external_value(PARAM_INT, 'showcontinuebutton'),
-                'showgeneralfeedback' => new \external_value(PARAM_INT, 'showgeneralfeedback'),
-                'showanswersfeedback' => new \external_value(PARAM_INT, 'showanswersfeedback'),
-                'countdown' => new \external_value(PARAM_INT, 'countdown'),
-                'waitfornextquestion' => new \external_value(PARAM_INT, 'waitfornextquestion'),
-                'isteacher' => new \external_value(PARAM_INT, 'isteacher'),
+        return new external_single_structure([
+            'quizzes' => new external_multiple_structure(new external_single_structure([
+                'quizid' => new external_value(PARAM_INT, 'id of coursemodule'),
+                'quizname' => new external_value(PARAM_RAW, 'name of quiz'),
+                'courseid' => new external_value(PARAM_INT, 'courseid'),
+                'coursename' => new external_value(PARAM_RAW, 'coursename'),
+                'usefullnames' => new external_value(PARAM_INT, 'usefullnames'),
+                'showcorrectanswer' => new external_value(PARAM_INT, 'showcorrectanswer'),
+                'showcontinuebutton' => new external_value(PARAM_INT, 'showcontinuebutton'),
+                'showgeneralfeedback' => new external_value(PARAM_INT, 'showgeneralfeedback'),
+                'showanswersfeedback' => new external_value(PARAM_INT, 'showanswersfeedback'),
+                'countdown' => new external_value(PARAM_INT, 'countdown'),
+                'waitfornextquestion' => new external_value(PARAM_INT, 'waitfornextquestion'),
+                'isteacher' => new external_value(PARAM_INT, 'isteacher'),
             ])),
         ]);
     }

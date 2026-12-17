@@ -25,11 +25,12 @@
 
 namespace mod_mooduell\external;
 
-use external_api;
-
-defined('MOODLE_INTERNAL') || die();
-
-require_once($CFG->libdir . '/externallib.php');
+use core_external\external_api;
+use core_external\external_description;
+use core_external\external_function_parameters;
+use core_external\external_multiple_structure;
+use core_external\external_single_structure;
+use core_external\external_value;
 
 /**
  * External function implementation.
@@ -38,15 +39,15 @@ class answer_question extends external_api {
     /**
      * Describes the parameters for the external function.
      *
-     * @return \external_function_parameters
+     * @return external_function_parameters
      */
     public static function execute_parameters() {
-        return new \external_function_parameters([
-                'quizid' => new \external_value(PARAM_INT, 'quizid id'),
-                'gameid' => new \external_value(PARAM_INT, 'gameid id'),
-                'questionid' => new \external_value(PARAM_INT, 'question id'),
-                'answerids' => new \external_multiple_structure(
-                    new \external_value(PARAM_RAW, 'answer id'),
+        return new external_function_parameters([
+                'quizid' => new external_value(PARAM_INT, 'quizid id'),
+                'gameid' => new external_value(PARAM_INT, 'gameid id'),
+                'questionid' => new external_value(PARAM_INT, 'question id'),
+                'answerids' => new external_multiple_structure(
+                    new external_value(PARAM_RAW, 'answer id'),
                     'Array of answer ids'
                 ),
         ]);
@@ -120,27 +121,27 @@ class answer_question extends external_api {
     /**
      * Describes the return structure for the external function.
      *
-     * @return \external_description
+     * @return external_description
      */
     public static function execute_returns() {
-        return new \external_single_structure(
+        return new external_single_structure(
             [
-                'response' => new \external_multiple_structure(
-                    new \external_value(PARAM_RAW, 'ids of correct answers, correct answer OR 0 if false, 1 if true')
+                'response' => new external_multiple_structure(
+                    new external_value(PARAM_RAW, 'ids of correct answers, correct answer OR 0 if false, 1 if true')
                 ),
-                'iscorrect' => new \external_value(PARAM_INT, '0 if false, 1 if true'),
-                'generalfeedback' => new \external_value(PARAM_TEXT, 'general feedback'),
-                'showgeneralfeedback' => new \external_value(PARAM_INT, '0 if false, 1 if true'),
-                'answersfeedback' => new \external_multiple_structure(
-                    new \external_single_structure(
+                'iscorrect' => new external_value(PARAM_INT, '0 if false, 1 if true'),
+                'generalfeedback' => new external_value(PARAM_TEXT, 'general feedback'),
+                'showgeneralfeedback' => new external_value(PARAM_INT, '0 if false, 1 if true'),
+                'answersfeedback' => new external_multiple_structure(
+                    new external_single_structure(
                         [
-                            'answerid' => new \external_value(PARAM_RAW, 'answer id'),
-                            'answertext' => new \external_value(PARAM_RAW, 'answer text'),
-                            'feedback' => new \external_value(PARAM_RAW, 'answer-specific feedback'),
+                            'answerid' => new external_value(PARAM_RAW, 'answer id'),
+                            'answertext' => new external_value(PARAM_RAW, 'answer text'),
+                            'feedback' => new external_value(PARAM_RAW, 'answer-specific feedback'),
                         ]
                     )
                 ),
-                'showanswersfeedback' => new \external_value(PARAM_INT, '0 if false, 1 if true'),
+                'showanswersfeedback' => new external_value(PARAM_INT, '0 if false, 1 if true'),
             ]
         );
     }

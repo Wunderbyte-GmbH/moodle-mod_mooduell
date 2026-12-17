@@ -25,11 +25,11 @@
 
 namespace mod_mooduell\external;
 
-use external_api;
-
-defined('MOODLE_INTERNAL') || die();
-
-require_once($CFG->libdir . '/externallib.php');
+use core_external\external_api;
+use core_external\external_description;
+use core_external\external_function_parameters;
+use core_external\external_single_structure;
+use core_external\external_value;
 
 /**
  * External function implementation.
@@ -38,10 +38,10 @@ class get_user_token extends external_api {
     /**
      * Describes the parameters for the external function.
      *
-     * @return \external_function_parameters
+     * @return external_function_parameters
      */
     public static function execute_parameters() {
-        return new \external_function_parameters([]);
+        return new external_function_parameters([]);
     }
     /**
      * Executes the external function.
@@ -66,11 +66,11 @@ class get_user_token extends external_api {
     /**
      * Describes the return structure for the external function.
      *
-     * @return \external_description
+     * @return external_description
      */
     public static function execute_returns() {
-        return new \external_single_structure([
-            'token' => new \external_value(PARAM_RAW, 'token'),
+        return new external_single_structure([
+            'token' => new external_value(PARAM_RAW, 'token'),
         ]);
     }
 }

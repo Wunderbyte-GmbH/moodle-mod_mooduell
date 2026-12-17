@@ -25,11 +25,12 @@
 
 namespace mod_mooduell\external;
 
-use external_api;
-
-defined('MOODLE_INTERNAL') || die();
-
-require_once($CFG->libdir . '/externallib.php');
+use core_external\external_api;
+use core_external\external_description;
+use core_external\external_function_parameters;
+use core_external\external_multiple_structure;
+use core_external\external_single_structure;
+use core_external\external_value;
 
 /**
  * External function implementation.
@@ -38,13 +39,13 @@ class get_game_data extends external_api {
     /**
      * Describes the parameters for the external function.
      *
-     * @return \external_function_parameters
+     * @return external_function_parameters
      */
     public static function execute_parameters() {
-        return new \external_function_parameters([
-                'courseid' => new \external_value(PARAM_INT, 'course id'),
-                'quizid' => new \external_value(PARAM_INT, 'quizid id'),
-                'gameid' => new \external_value(PARAM_INT, 'gameid id'),
+        return new external_function_parameters([
+                'courseid' => new external_value(PARAM_INT, 'course id'),
+                'quizid' => new external_value(PARAM_INT, 'quizid id'),
+                'gameid' => new external_value(PARAM_INT, 'gameid id'),
         ]);
     }
     /**
@@ -94,64 +95,64 @@ class get_game_data extends external_api {
     /**
      * Describes the return structure for the external function.
      *
-     * @return \external_description
+     * @return external_description
      */
     public static function execute_returns() {
-        return new \external_single_structure([
-            'mooduellid' => new \external_value(PARAM_INT, 'mooduellid'),
-            'gameid' => new \external_value(PARAM_INT, 'gameid'),
-            'playeraid' => new \external_value(PARAM_INT, 'player A id'),
-            'playerbid' => new \external_value(PARAM_INT, 'player B id'),
-            'winnerid' => new \external_value(PARAM_INT, 'winner id'),
-            'timemodified' => new \external_value(PARAM_INT, 'time modified'),
-            'status' => new \external_value(PARAM_INT, 'status'),
-            'challenges' => new \external_multiple_structure(new \external_single_structure([
-                'id' => new \external_value(PARAM_INT, 'challenge id'),
-                'challengename' => new \external_value(PARAM_TEXT, 'challenge name'),
-                'challengetype' => new \external_value(PARAM_TEXT, 'challenge type'),
-                'actualnumber' => new \external_value(PARAM_INT, 'actual number'),
-                'status' => new \external_value(PARAM_TEXT, 'challenge status'),
-                'targetnumber' => new \external_value(PARAM_INT, 'target number'),
-                'challengepercentage' => new \external_value(PARAM_INT, 'challenge percentage'),
-                'targetdate' => new \external_value(
+        return new external_single_structure([
+            'mooduellid' => new external_value(PARAM_INT, 'mooduellid'),
+            'gameid' => new external_value(PARAM_INT, 'gameid'),
+            'playeraid' => new external_value(PARAM_INT, 'player A id'),
+            'playerbid' => new external_value(PARAM_INT, 'player B id'),
+            'winnerid' => new external_value(PARAM_INT, 'winner id'),
+            'timemodified' => new external_value(PARAM_INT, 'time modified'),
+            'status' => new external_value(PARAM_INT, 'status'),
+            'challenges' => new external_multiple_structure(new external_single_structure([
+                'id' => new external_value(PARAM_INT, 'challenge id'),
+                'challengename' => new external_value(PARAM_TEXT, 'challenge name'),
+                'challengetype' => new external_value(PARAM_TEXT, 'challenge type'),
+                'actualnumber' => new external_value(PARAM_INT, 'actual number'),
+                'status' => new external_value(PARAM_TEXT, 'challenge status'),
+                'targetnumber' => new external_value(PARAM_INT, 'target number'),
+                'challengepercentage' => new external_value(PARAM_INT, 'challenge percentage'),
+                'targetdate' => new external_value(
                     PARAM_INT,
                     'unix timestamp of expected completion date'
                 ),
-                'challengerank' => new \external_value(
+                'challengerank' => new external_value(
                     PARAM_INT,
                     'a user\'s ranking within a challenge'
                 ),
-                'localizedstrings' => new \external_multiple_structure(
-                    new \external_single_structure([
-                        'lang' => new \external_value(PARAM_TEXT, 'language identifier'),
-                        'stringkey' => new \external_value(PARAM_TEXT, 'string identifier'),
-                        'stringval' => new \external_value(PARAM_TEXT, 'string value'),
+                'localizedstrings' => new external_multiple_structure(
+                    new external_single_structure([
+                        'lang' => new external_value(PARAM_TEXT, 'language identifier'),
+                        'stringkey' => new external_value(PARAM_TEXT, 'string identifier'),
+                        'stringval' => new external_value(PARAM_TEXT, 'string value'),
                     ])
                 ),
             ])),
-            'questions' => new \external_multiple_structure(new \external_single_structure([
-                'questionid' => new \external_value(PARAM_INT, 'questionid'),
-                'questiontext' => new \external_value(PARAM_RAW, 'question text'),
-                'questiontype' => new \external_value(PARAM_RAW, 'qtype'),
-                'category' => new \external_value(PARAM_INT, 'category'),
-                'playeraanswered' => new \external_value(PARAM_INT, 'answer player a'),
-                'playerbanswered' => new \external_value(PARAM_INT, 'answer player a'),
-                'imageurl' => new \external_value(PARAM_RAW, 'image URL'),
-                'imagetext' => new \external_value(PARAM_RAW, 'image Text'),
-                'answers' => new \external_multiple_structure(new \external_single_structure([
-                    'id' => new \external_value(PARAM_INT, 'answerid'),
-                    'answertext' => new \external_value(
+            'questions' => new external_multiple_structure(new external_single_structure([
+                'questionid' => new external_value(PARAM_INT, 'questionid'),
+                'questiontext' => new external_value(PARAM_RAW, 'question text'),
+                'questiontype' => new external_value(PARAM_RAW, 'qtype'),
+                'category' => new external_value(PARAM_INT, 'category'),
+                'playeraanswered' => new external_value(PARAM_INT, 'answer player a'),
+                'playerbanswered' => new external_value(PARAM_INT, 'answer player a'),
+                'imageurl' => new external_value(PARAM_RAW, 'image URL'),
+                'imagetext' => new external_value(PARAM_RAW, 'image Text'),
+                'answers' => new external_multiple_structure(new external_single_structure([
+                    'id' => new external_value(PARAM_INT, 'answerid'),
+                    'answertext' => new external_value(
                         PARAM_RAW,
                         'answer text'
                     ),
                 ])),
-                'combinedfeedback' => new \external_single_structure([
-                    'correctfeedback' => new \external_value(PARAM_TEXT, 'correct feedback'),
-                    'partiallycorrectfeedback' => new \external_value(
+                'combinedfeedback' => new external_single_structure([
+                    'correctfeedback' => new external_value(PARAM_TEXT, 'correct feedback'),
+                    'partiallycorrectfeedback' => new external_value(
                         PARAM_TEXT,
                         'partially correct feedback'
                     ),
-                    'incorrectfeedback' => new \external_value(PARAM_TEXT, 'incorrect feedback'),
+                    'incorrectfeedback' => new external_value(PARAM_TEXT, 'incorrect feedback'),
                 ]),
             ])),
         ]);

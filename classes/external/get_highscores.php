@@ -25,11 +25,12 @@
 
 namespace mod_mooduell\external;
 
-use external_api;
-
-defined('MOODLE_INTERNAL') || die();
-
-require_once($CFG->libdir . '/externallib.php');
+use core_external\external_api;
+use core_external\external_description;
+use core_external\external_function_parameters;
+use core_external\external_multiple_structure;
+use core_external\external_single_structure;
+use core_external\external_value;
 
 /**
  * External function implementation.
@@ -38,11 +39,11 @@ class get_highscores extends external_api {
     /**
      * Describes the parameters for the external function.
      *
-     * @return \external_function_parameters
+     * @return external_function_parameters
      */
     public static function execute_parameters() {
-        return new \external_function_parameters([
-                'quizid' => new \external_value(PARAM_INT, 'quiz id'),
+        return new external_function_parameters([
+                'quizid' => new external_value(PARAM_INT, 'quiz id'),
         ]);
     }
     /**
@@ -63,16 +64,16 @@ class get_highscores extends external_api {
     /**
      * Describes the return structure for the external function.
      *
-     * @return \external_description
+     * @return external_description
      */
     public static function execute_returns() {
-        return new \external_multiple_structure(new \external_single_structure([
-                                'quizid' => new \external_value(PARAM_INT, 'quizid'),
-                                'userid' => new \external_value(PARAM_INT, 'userid'),
-                                'won' => new \external_value(PARAM_INT, 'won'),
-                                'lost' => new \external_value(PARAM_INT, 'lost'),
-                                'score' => new \external_value(PARAM_INT, 'firstname'),
-                                'played' => new \external_value(PARAM_INT, 'played'),
+        return new external_multiple_structure(new external_single_structure([
+                                'quizid' => new external_value(PARAM_INT, 'quizid'),
+                                'userid' => new external_value(PARAM_INT, 'userid'),
+                                'won' => new external_value(PARAM_INT, 'won'),
+                                'lost' => new external_value(PARAM_INT, 'lost'),
+                                'score' => new external_value(PARAM_INT, 'firstname'),
+                                'played' => new external_value(PARAM_INT, 'played'),
                         ]));
     }
 }
